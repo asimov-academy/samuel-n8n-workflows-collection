@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Samuel Sublate · Coleção de Workflows</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+  <!-- Fontes Modernas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    /* 
+     * N8N INSPIRED DESIGN SYSTEM - REFINED V2
+     * High-end, "Lively", Professional
+     */
+    :root {
+      /* Core Palette */
+      --bg-core: #09090b;      /* Deepest black/zinc */
+      --bg-body: #0e0e11;      /* Main background */
+      --bg-surface: #18181b;   /* Card surface */
+      --bg-surface-hover: #27272a;
+      
+      /* Typography */
+      --text-primary: #ffffff;
+      --text-secondary: #a1a1aa;
+      --text-tertiary: #52525b;
+      
+      /* Brand Gradients & Colors */
+      --brand-primary: #ff6d5a;
+      --brand-secondary: #ea4b71;
+      --brand-tertiary: #8b5cf6;
+      
+      --gradient-brand: linear-gradient(135deg, #ff6d5a 0%, #ea4b71 100%);
+      --gradient-glow: radial-gradient(circle at center, rgba(255, 109, 90, 0.15) 0%, transparent 70%);
+      --gradient-surface: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+      
+      /* Accents */
+      --accent-success: #10b981;
+      --accent-warning: #f59e0b;
+      --accent-info: #3b82f6;
+      
+      /* Borders & Effects */
+      --border-color: rgba(255, 255, 255, 0.06);
+      --border-light: rgba(255, 255, 255, 0.1);
+      
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      
+      --sidebar-width: 280px;
+      
+      /* Shadows & Glows */
+      --shadow-sm: 0 2px 4px rgba(0,0,0,0.2);
+      --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.15);
+      --glow-card-hover: 0 0 30px rgba(234, 75, 113, 0.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-core);
+      color: var(--text-primary);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      font-size: 15px;
+      line-height: 1.6;
+      /* Subtle grid pattern background */
+      background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+      background-position: center top;
+    }
+    
+    /* Top global glow */
+    body::before {
+      content: '';
+      position: absolute;
+      top: -20vh;
+      left: 20%;
+      right: 20%;
+      height: 60vh;
+      background: radial-gradient(ellipse at center, rgba(234, 75, 113, 0.15), transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(80px);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { 
+      background: rgba(255,255,255,0.1); 
+      border-radius: 10px; 
+    }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+    /* --- SIDEBAR REDESIGN V3 --- */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: #050507; /* Deepest foundation */
+      border-right: 1px solid rgba(255, 255, 255, 0.04);
+      height: 100vh;
+      padding: 0; /* Remove default padding to control sections better */
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      z-index: 20;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Cinematic Glow Effect */
+    .sidebar::before {
+      content: '';
+      position: absolute;
+      top: -150px; left: -50px;
+      width: 400px; height: 500px;
+      background: radial-gradient(
+        circle at 50% 50%, 
+        rgba(255, 109, 90, 0.08) 0%, 
+        rgba(234, 75, 113, 0.05) 30%, 
+        rgba(139, 92, 246, 0.03) 60%, 
+        transparent 80%
+      );
+      filter: blur(60px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    
+    /* Content Container to sit above glow */
+    .sidebar-content {
+      position: relative;
+      z-index: 1;
+      padding: 1.5rem 1.25rem; /* Reduced padding */
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    /* Brand Section */
+    .brand {
+      margin-bottom: 1.5rem; /* Reduced margin */
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .brand-name {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--brand-primary);
+      margin-bottom: 0.75rem; /* Reduced margin */
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .brand-name::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255, 109, 90, 0.2), transparent);
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      padding: 0.5rem 0.75rem; /* Reduced padding */
+      background: rgba(255,255,255,0.03);
+      border-radius: 30px; /* Pill shape */
+      border: 1px solid rgba(255,255,255,0.08);
+      width: 100%;
+      justify-content: center;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .social-link:hover {
+      color: white;
+      border-color: var(--brand-secondary);
+      background: linear-gradient(90deg, rgba(234, 75, 113, 0.1), rgba(139, 92, 246, 0.1));
+      box-shadow: 0 4px 12px rgba(234, 75, 113, 0.15);
+      transform: translateY(-1px);
+    }
+
+    /* Navigation / Filters */
+    .nav-section { margin-bottom: 1.5rem; } /* Reduced margin */
+
+    .nav-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--brand-primary); /* Highlighted label */
+      margin-bottom: 0.75rem; /* Reduced margin */
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .nav-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255, 109, 90, 0.2), transparent);
+    }
+
+    /* Stats - Dashboard Style */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.5rem; /* Reduced gap */
+      margin-bottom: 1.5rem; /* Reduced margin */
+    }
+
+    .stat-box {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.05);
+      padding: 0.75rem 1rem; /* Reduced padding */
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-box::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0; width: 3px;
+      background: var(--brand-secondary);
+      opacity: 0.5;
+      transition: all 0.3s;
+    }
+    
+    .stat-box:nth-child(2)::before { background: var(--brand-tertiary); }
+
+    .stat-box:hover {
+      background: rgba(255,255,255,0.04);
+      transform: translateX(4px);
+      border-color: rgba(255,255,255,0.1);
+    }
+    
+    .stat-box:hover::before { opacity: 1; width: 4px; }
+
+    .stat-info { display: flex; flex-direction: column; }
+
+    .stat-val {
+      font-size: 1.25rem; /* Slightly smaller */
+      font-weight: 700;
+      color: white;
+      font-family: 'JetBrains Mono', monospace;
+      line-height: 1;
+      margin-bottom: 0.2rem;
+    }
+
+    .stat-lbl {
+      font-size: 0.65rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    /* Filters - Sleek Inputs */
+    .filter-wrapper {
+      position: relative;
+      margin-bottom: 0.75rem; /* Reduced margin */
+    }
+    
+    .filter-wrapper::after {
+      content: '';
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0; 
+      height: 0; 
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 4px solid var(--text-tertiary);
+      pointer-events: none;
+    }
+
+    .filter-select {
+      width: 100%;
+      padding: 0.75rem 1rem; /* Reduced padding */
+      background: rgba(0,0,0,0.4);
+      border: 1px solid var(--border-color);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      color: var(--text-primary);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 0;
+      appearance: none;
+      font-weight: 500;
+    }
+
+    .filter-select:hover {
+      border-color: rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.02);
+    }
+
+    .filter-select:focus {
+      outline: none;
+      border-color: var(--brand-secondary);
+      box-shadow: 0 0 0 1px var(--brand-secondary), 0 0 15px rgba(234, 75, 113, 0.1);
+      background: rgba(0,0,0,0.6);
+    }
+    
+    .filter-label-mini {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+      display: block;
+      margin-left: 0.25rem;
+    }
+
+    /* Toggle Switch Redesign */
+    .toggle-container {
+      margin-top: 1.5rem; /* Reduced margin */
+      padding-top: 1rem; /* Reduced padding */
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .toggle-active {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      padding: 0.5rem;
+      transition: color 0.2s;
+      background: transparent;
+      margin: 0;
+    }
+    
+    .toggle-active:hover { color: white; }
+
+    /* Custom Switch CSS */
+    .toggle-switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 12px;
+      transition: all 0.3s;
+    }
+    
+    .toggle-checkbox {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 2px; left: 2px; bottom: 2px; width: 20px;
+      background-color: #fff;
+      border-radius: 50%;
+      transition: .3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .toggle-checkbox:checked + .toggle-switch {
+      background: var(--brand-success, #10b981); /* Green for active */
+    }
+    
+    .toggle-checkbox:checked + .toggle-switch .toggle-slider {
+      transform: translateX(20px);
+    }
+
+    /* --- END SIDEBAR REDESIGN --- */
+
+    /* --- MAIN CONTENT --- */
+    .main-content {
+      flex: 1;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 0 4rem 4rem 4rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: center; /* Centralized */
+      align-items: center;
+      margin-bottom: 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 2.5rem 0;
+      /* Removed blur/background to show grid */
+      background: transparent;
+      pointer-events: none; /* Allows clicking through empty space */
+    }
+
+    .search-container {
+      width: 100%;
+      max-width: 680px;
+      position: relative;
+      pointer-events: auto;
+    }
+    
+    .search-icon {
+      position: absolute;
+      left: 1.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-tertiary);
+      pointer-events: none;
+      transition: color 0.3s;
+    }
+
+    .search-input {
+      width: 100%;
+      background: transparent; /* Totally transparent initially */
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 1.2rem 1.2rem 1.2rem 3.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      border-radius: 50px; /* Modern pill shape */
+      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      backdrop-filter: none;
+    }
+
+    .search-input:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .search-input:focus {
+      outline: none;
+      background: rgba(5, 5, 7, 0.85); /* Dark background on focus */
+      backdrop-filter: blur(20px); /* Heavy blur for focus */
+      border-color: var(--brand-primary);
+      box-shadow: 
+        0 0 0 1px var(--brand-primary),
+        0 15px 40px -10px rgba(0,0,0,0.6);
+      transform: scale(1.02);
+      padding-left: 3.5rem;
+    }
+    
+    .search-input:focus + .search-icon {
+      color: var(--brand-primary);
+    }
+    
+    .search-input::placeholder { color: rgba(255,255,255,0.3); transition: color 0.3s; }
+    .search-input:focus::placeholder { color: rgba(255,255,255,0.5); }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 2rem;
+      padding-bottom: 4rem;
+    }
+
+    /* Cards - V3 "Cinematic Dashboard" */
+    .card {
+      background: rgba(255,255,255,0.015); /* Ultra subtle glass */
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      padding: 1.75rem;
+      border-radius: 16px;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      height: 340px;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    
+    /* Top Highlight Gradient */
+    .card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      opacity: 0.5;
+    }
+    
+    /* Hover Glow Effect */
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      padding: 1px; /* Border width */
+      background: linear-gradient(135deg, rgba(255, 109, 90, 0.5), rgba(139, 92, 246, 0.5));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-6px) scale(1.005);
+      background: rgba(255,255,255,0.03);
+      box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5), 0 0 30px rgba(234, 75, 113, 0.1);
+    }
+    
+    .card:hover::before { opacity: 1; }
+
+    .card-top { margin-bottom: 1.5rem; }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start; /* Better alignment for multiline tags if needed */
+      margin-bottom: 1.25rem;
+      gap: 0.5rem;
+    }
+    
+    /* Tags Redesign to match Sidebar Pills */
+    .category-tag {
+      color: rgba(255,255,255,0.7);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.35rem 0.75rem;
+      border-radius: 30px;
+      text-transform: uppercase;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      transition: all 0.3s;
+    }
+    
+    .card:hover .category-tag {
+      background: rgba(255,255,255,0.08);
+      color: white;
+      border-color: rgba(255,255,255,0.2);
+    }
+    
+    .status-badge {
+      display: flex; align-items: center; gap: 6px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.03);
+      color: rgba(255,255,255,0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition: all 0.3s;
+    }
+    
+    .card:hover .status-badge {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.2);
+    }
+    
+    .status-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--text-tertiary);
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.3);
+    }
+    .status-dot.active { 
+      background: var(--accent-success);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+    }
+
+    .card-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.75rem;
+      color: #fff;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+    
+    .card:hover .card-title {
+      color: var(--brand-primary);
+      background: none;
+      -webkit-text-fill-color: var(--brand-primary);
+      transform: translateX(2px);
+      text-shadow: 0 0 20px rgba(255, 109, 90, 0.3); /* Subtle glow matching the color */
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: auto;
+      opacity: 0.8;
+    }
+
+    .card-bottom {
+      margin-top: auto;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Trigger Pill - Special Highlight */
+    .pill {
+      font-size: 0.7rem;
+      padding: 0.4rem 0.9rem;
+      background: rgba(139, 92, 246, 0.05); /* Very subtle purple tint */
+      border: 1px solid rgba(139, 92, 246, 0.15);
+      border-radius: 20px;
+      color: #c4b5fd;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      transition: all 0.3s;
+    }
+    
+    .card:hover .pill {
+      background: rgba(139, 92, 246, 0.15);
+      border-color: rgba(139, 92, 246, 0.4);
+      color: #fff;
+      box-shadow: 0 0 15px rgba(139, 92, 246, 0.2);
+    }
+
+    .node-count {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.5);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* States */
+    .state-message {
+      text-align: center;
+      padding: 6rem 2rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Load More Container */
+    #loadMoreContainer {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      padding: 2rem 0;
+    }
+
+    .btn-load {
+      /* Removed auto margins, let container center it */
+      margin: 0;
+      padding: 1rem 4rem; /* Wider button */
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 50px; /* Pill shape matches search */
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-load:hover {
+      border-color: var(--brand-primary);
+      color: #fff;
+      background: rgba(255,255,255,0.05);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(255, 109, 90, 0.2); /* Glow effect */
+    }
+
+    /* Modal / Drawer - V3 Center Stage */
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.7); /* Darker backdrop */
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed; 
+      top: 50%; left: 50%;
+      transform: translate(-50%, -48%) scale(0.96);
+      width: 90%; max-width: 800px;
+      max-height: 85vh;
+      background: #09090b; /* Solid base */
+      z-index: 101;
+      opacity: 0; pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.05);
+      display: flex; flex-direction: column;
+      border-radius: 24px;
+      overflow: hidden;
+    }
+    
+    /* Active State for Center Modal */
+    .drawer.active { 
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1; 
+      pointer-events: auto; 
+    }
+
+    /* Modal Glow Effect */
+    .drawer::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 109, 90, 0.5), rgba(139, 92, 246, 0.5), transparent);
+    }
+
+    .drawer-header {
+      padding: 2rem 2.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      display: flex; justify-content: space-between; align-items: flex-start;
+      background: rgba(255,255,255,0.01);
+    }
+
+    .close-btn {
+      background: rgba(255,255,255,0.05); 
+      border: 1px solid rgba(255,255,255,0.05);
+      color: var(--text-tertiary); font-size: 1.5rem;
+      cursor: pointer; line-height: 1; transition: all 0.2s;
+      width: 32px; height: 32px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .close-btn:hover { 
+      color: white; 
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.1);
+    }
+
+    .drawer-body {
+      padding: 2.5rem; overflow-y: auto; flex: 1;
+    }
+
+    .drawer-section { margin-bottom: 2.5rem; }
+    
+    .label {
+      font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--brand-primary); margin-bottom: 0.75rem; display: block;
+      font-weight: 700;
+    }
+
+    .drawer-title {
+      font-size: 1.75rem; font-weight: 800; line-height: 1.2;
+      margin-bottom: 0.5rem; color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+    
+    .drawer-subtitle {
+       font-size: 0.75rem; color: var(--text-secondary);
+       font-weight: 600; margin-bottom: 0.5rem;
+       text-transform: uppercase; letter-spacing: 0.05em;
+       display: inline-block;
+       padding: 4px 10px;
+       background: rgba(255,255,255,0.03);
+       border-radius: 6px;
+       border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .drawer-actions {
+      padding: 1.5rem 2.5rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      display: flex; gap: 1rem;
+      background: rgba(255,255,255,0.01);
+    }
+
+    .btn-primary {
+      background: var(--gradient-brand);
+      color: white; border: none;
+      padding: 1rem 2rem;
+      font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s;
+      flex: 1; text-align: center;
+      box-shadow: 0 4px 15px rgba(234, 75, 113, 0.3);
+    }
+    .btn-primary:hover { 
+      opacity: 0.9; transform: translateY(-1px); 
+      box-shadow: 0 6px 20px rgba(234, 75, 113, 0.4);
+    }
+
+    .btn-text {
+      background: rgba(255,255,255,0.03); 
+      border: 1px solid var(--border-color);
+      padding: 1rem 1.5rem;
+      cursor: pointer; color: var(--text-primary);
+      font-size: 0.95rem; border-radius: var(--radius-sm);
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+    .btn-text:hover { 
+      border-color: var(--brand-primary); 
+      color: var(--brand-primary); 
+      background: rgba(255, 109, 90, 0.05);
+    }
+
+    .code-block {
+      background: #000; padding: 1.5rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
+      border-radius: var(--radius-sm); border: 1px solid var(--border-color);
+      color: #a5b3ce; overflow-x: auto;
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    .info-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;
+    }
+
+    .info-item {
+      padding: 1.25rem; background: rgba(255,255,255,0.02);
+      border-radius: var(--radius-sm); border: 1px solid var(--border-color);
+    }
+
+    .info-value {
+      font-size: 1.1rem; font-weight: 600; color: var(--text-primary);
+      margin-top: 0.25rem; font-family: 'Inter', sans-serif;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 1024px) {
+      body { flex-direction: column; overflow-y: auto; }
+      .sidebar { width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--border-color); position: relative; }
+      .main-content { padding: 1.5rem; overflow: visible; height: auto; }
+      .drawer { top: 0; right: 0; bottom: 0; width: 100%; max-width: 100%; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR V3 -->
+  <aside class="sidebar">
+    <div class="sidebar-content">
+      <div class="brand">
+        <h1 class="brand-name">Coleção Pessoal</h1>
+        <a href="https://www.instagram.com/osamuelsublate/" target="_blank" class="social-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          @osamuelsublate
+        </a>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-label">Estatísticas</div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-info">
+              <div class="stat-val" id="totalCount">...</div>
+              <div class="stat-lbl">Total</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-label">Filtragem</div>
+        
+        <div class="filter-group">
+          <span class="filter-label-mini">Setor / Categoria</span>
+          <div class="filter-wrapper">
+            <select id="categoryFilter" class="filter-select">
+              <option value="all">Todos os Setores</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-group">
+           <span class="filter-label-mini">Gatilho (Trigger)</span>
+           <div class="filter-wrapper">
+            <select id="triggerFilter" class="filter-select">
+              <option value="all">Todos os Triggers</option>
+              <option value="Webhook">Webhook</option>
+              <option value="Scheduled">Agendado</option>
+              <option value="Manual">Manual</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="main-content">
+    <div class="top-bar">
+      <div class="search-container">
+        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Buscar workflows, nodes ou triggers...">
+      </div>
+    </div>
+
+    <div id="loadingState" class="state-message">
+      <p>Carregando coleção...</p>
+    </div>
+
+    <div id="errorState" class="state-message hidden">
+      <p id="errorMessage">Algo deu errado.</p>
+      <button id="retryBtn" class="btn-text" style="margin-top: 1rem;">Tentar Novamente</button>
+    </div>
+
+    <div id="noResultsState" class="state-message hidden">
+      <p>Nenhum workflow encontrado com os critérios selecionados.</p>
+    </div>
+
+    <div id="workflowGrid" class="grid hidden">
+      <!-- Cards serão injetados aqui -->
+    </div>
+
+    <div id="loadMoreContainer" class="hidden">
+      <button id="loadMoreBtn" class="btn-load">Carregar Mais</button>
+    </div>
+  </main>
+
+  <!-- DRAWER (MODAL) -->
+  <div id="modalOverlay" class="modal-overlay"></div>
+  <div id="workflowDrawer" class="drawer">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-subtitle" id="modalCategory">Categoria</div>
+        <h2 class="drawer-title" id="modalTitle">Título</h2>
+      </div>
+      <button class="close-btn" id="modalClose">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <span class="label">Descrição</span>
+        <p id="modalDescription" style="color: var(--text-secondary);">Descrição do workflow...</p>
+      </div>
+
+      <div class="drawer-section">
+        <span class="label">Dados Técnicos</span>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="label" style="margin-bottom: 0.5rem; display: block;">Complexidade</span>
+            <div id="modalComplexity" class="info-value">Baixa</div>
+          </div>
+          <div class="info-item">
+            <span class="label" style="margin-bottom: 0.5rem; display: block;">Nós</span>
+            <div id="modalNodes" class="info-value">12</div>
+          </div>
+          <div class="info-item" style="grid-column: span 2;">
+            <span class="label" style="margin-bottom: 0.5rem; display: block;">Trigger</span>
+            <div id="modalTrigger" class="info-value">Webhook</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <span class="label">Integrações</span>
+        <div id="modalIntegrations" style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+          <!-- Pills -->
+        </div>
+      </div>
+
+      <!-- JSON View -->
+      <div id="jsonSection" class="drawer-section hidden">
+        <span class="label">Código Fonte</span>
+        <div class="code-block" id="jsonViewer">Carregando...</div>
+      </div>
+
+      <!-- Diagram View -->
+      <div id="diagramSection" class="drawer-section hidden">
+        <span class="label">Diagrama</span>
+        <div id="diagramViewer" style="text-align: center; padding: 3rem; background: var(--bg-card); border-radius: 12px; border: 1px solid var(--border); min-height: 400px; display: flex; align-items: center; justify-content: center;">Carregando...</div>
+      </div>
+    </div>
+
+    <div class="drawer-actions">
+      <a id="downloadBtn" href="#" class="btn-primary" download>Baixar JSON</a>
+      <button id="viewJsonBtn" class="btn-text">Ver JSON</button>
+      <button id="viewDiagramBtn" class="btn-text">Ver Diagrama</button>
+    </div>
+  </div>
+
+  <script>
+    class WorkflowApp {
+      constructor() {
+        this.state = {
+          workflows: [],
+          currentPage: 1,
+          totalPages: 1,
+          totalCount: 0,
+          perPage: 20,
+          isLoading: false,
+          searchQuery: '',
+          filters: { trigger: 'all', complexity: 'all', category: 'all' },
+          categories: [],
+          categoryMap: new Map()
+        };
+
+        this.dom = {
+          searchInput: document.getElementById('searchInput'),
+          triggerFilter: document.getElementById('triggerFilter'),
+          categoryFilter: document.getElementById('categoryFilter'),
+          grid: document.getElementById('workflowGrid'),
+          loadMoreBtn: document.getElementById('loadMoreBtn'),
+          loadMoreContainer: document.getElementById('loadMoreContainer'),
+          loadingState: document.getElementById('loadingState'),
+          errorState: document.getElementById('errorState'),
+          errorMessage: document.getElementById('errorMessage'),
+          retryBtn: document.getElementById('retryBtn'),
+          noResultsState: document.getElementById('noResultsState'),
+          totalCount: document.getElementById('totalCount'),
+          overlay: document.getElementById('modalOverlay'),
+          drawer: document.getElementById('workflowDrawer'),
+          modalClose: document.getElementById('modalClose'),
+          modalTitle: document.getElementById('modalTitle'),
+          modalCategory: document.getElementById('modalCategory'),
+          modalDescription: document.getElementById('modalDescription'),
+          modalComplexity: document.getElementById('modalComplexity'),
+          modalNodes: document.getElementById('modalNodes'),
+          modalTrigger: document.getElementById('modalTrigger'),
+          modalIntegrations: document.getElementById('modalIntegrations'),
+          downloadBtn: document.getElementById('downloadBtn'),
+          viewJsonBtn: document.getElementById('viewJsonBtn'),
+          viewDiagramBtn: document.getElementById('viewDiagramBtn'),
+          jsonSection: document.getElementById('jsonSection'),
+          jsonViewer: document.getElementById('jsonViewer'),
+          diagramSection: document.getElementById('diagramSection'),
+          diagramViewer: document.getElementById('diagramViewer')
+        };
+
+        this.searchTimer = null;
+        this.currentWorkflow = null;
+        this.init();
+      }
+
+      async init() {
+        this.bindEvents();
+        this.initMermaid();
+        await this.loadInitial();
+      }
+
+      initMermaid() {
+        if(typeof mermaid !== 'undefined') {
+          mermaid.initialize({ 
+            startOnLoad: false, 
+            theme: 'base',
+            themeVariables: {
+              primaryColor: '#ff6d5a',
+              primaryTextColor: '#ffffff',
+              primaryBorderColor: '#ea4b71',
+              lineColor: '#6c727f',
+              secondaryColor: '#1c1e29',
+              tertiaryColor: '#111114',
+              mainBkg: '#1c1e29',
+              nodeBorder: '#ea4b71'
+            }
+          });
+        }
+      }
+
+      bindEvents() {
+        this.dom.searchInput.addEventListener('input', (e) => {
+          this.state.searchQuery = e.target.value;
+          this.debounceSearch();
+        });
+        
+        const onFilterChange = (key, val) => {
+          console.log(`Filtro alterado: ${key} = ${val}`);
+          this.state.filters[key] = val;
+          this.resetAndSearch();
+        };
+
+        this.dom.triggerFilter.addEventListener('change', (e) => {
+          console.log('Trigger filter changed:', e.target.value);
+          onFilterChange('trigger', e.target.value);
+        });
+        
+        this.dom.categoryFilter.addEventListener('change', (e) => {
+          console.log('Category filter changed:', e.target.value);
+          onFilterChange('category', e.target.value);
+        });
+        
+        this.dom.loadMoreBtn.addEventListener('click', () => this.loadMore());
+        this.dom.retryBtn.addEventListener('click', () => this.loadInitial());
+
+        this.dom.modalClose.addEventListener('click', () => this.closeDrawer());
+        this.dom.overlay.addEventListener('click', () => this.closeDrawer());
+        document.addEventListener('keydown', (e) => { if(e.key === 'Escape') this.closeDrawer(); });
+
+        this.dom.viewJsonBtn.addEventListener('click', () => this.toggleJson());
+        this.dom.viewDiagramBtn.addEventListener('click', () => this.toggleDiagram());
+      }
+
+      debounceSearch() {
+        clearTimeout(this.searchTimer);
+        this.searchTimer = setTimeout(() => this.resetAndSearch(), 300);
+      }
+
+      async api(endpoint) {
+        const res = await fetch(`/api${endpoint}`);
+        if(!res.ok) throw new Error(res.statusText);
+        return res.json();
+      }
+
+      async loadInitial() {
+        this.showState('loading');
+        try {
+          await this.loadCats();
+          this.renderCatFilter();
+          
+          const [stats] = await Promise.all([
+            this.api('/stats'),
+            this.loadWorkflows(true)
+          ]);
+          
+          this.dom.totalCount.textContent = stats.total.toLocaleString();
+          
+        } catch(e) {
+          console.error(e);
+          this.dom.errorMessage.textContent = 'Não foi possível carregar a coleção.';
+          this.showState('error');
+        }
+      }
+
+      async loadCats() {
+        try {
+          const [catRes, mapRes] = await Promise.all([
+            this.api('/categories'),
+            this.api('/category-mappings')
+          ]);
+          
+          this.state.categories = catRes.categories || [];
+          console.log('Categorias carregadas:', this.state.categories);
+          
+          const map = mapRes.mappings || {};
+          console.log('Mapeamentos recebidos:', Object.keys(map).length);
+          
+          // Limpa o mapa antes de popular
+          this.state.categoryMap.clear();
+          
+          Object.entries(map).forEach(([filename, category]) => {
+            const catValue = category && category.trim() ? category.trim() : 'Sem Categoria';
+            this.state.categoryMap.set(filename, catValue);
+          });
+          
+          console.log('CategoryMap populado com', this.state.categoryMap.size, 'entradas');
+          
+          // Debug: mostra alguns exemplos
+          const sampleEntries = Array.from(this.state.categoryMap.entries()).slice(0, 5);
+          console.log('Exemplos de mapeamento:', sampleEntries);
+          
+        } catch(e) {
+          console.error('Erro ao carregar categorias:', e);
+          this.state.categories = ['Sem Categoria'];
+          this.state.categoryMap.clear();
+        }
+      }
+
+      renderCatFilter() {
+        const sel = this.dom.categoryFilter;
+        sel.innerHTML = '<option value="all">Todos os Setores</option>';
+        
+        // Ordena as categorias alfabeticamente
+        const sortedCats = [...this.state.categories].sort();
+        
+        sortedCats.forEach(c => {
+          if(c && c.trim()) {
+            const opt = document.createElement('option');
+            opt.value = c.trim();
+            opt.textContent = c.trim();
+            sel.appendChild(opt);
+          }
+        });
+        
+        console.log(`Filtro de categoria populado com ${sortedCats.length} opções`);
+      }
+
+      async loadWorkflows(reset = false) {
+        if(reset) {
+          this.state.currentPage = 1;
+          this.state.workflows = [];
+        }
+        
+        this.state.isLoading = true;
+        
+        try {
+          // Se precisa filtrar por categoria, carrega todos os workflows e filtra no cliente
+          const needsCategoryFilter = this.state.filters.category !== 'all' && reset;
+          
+          let items = [], total = 0, pages = 1;
+
+          if(needsCategoryFilter) {
+            // Carrega todos os workflows em lotes para filtrar por categoria no cliente
+            console.log('Carregando todos os workflows para filtro de categoria...');
+            const allWorkflows = await this.loadAllWorkflowsForCategoryFiltering();
+            
+            console.log(`Filtrando ${allWorkflows.length} workflows para categoria: ${this.state.filters.category}`);
+            console.log('Tamanho do categoryMap:', this.state.categoryMap.size);
+            
+            const selectedCategory = this.state.filters.category.trim();
+            items = allWorkflows.filter(w => {
+              const cat = this.getCat(w.filename);
+              const matches = cat.trim() === selectedCategory;
+              
+              // Debug dos primeiros
+              if(allWorkflows.indexOf(w) < 3) {
+                console.log(`Workflow: ${w.filename.substring(0, 40)}..., Categoria: "${cat}", Esperada: "${selectedCategory}", Match: ${matches}`);
+              }
+              
+              return matches;
+            });
+            
+            total = items.length;
+            pages = 1;
+            console.log(`Filtrado de ${allWorkflows.length} para ${items.length} workflows`);
+          } else {
+            // Filtros normais via API
+            const p = new URLSearchParams();
+            
+            if(this.state.searchQuery) {
+              p.append('q', this.state.searchQuery);
+            }
+            
+            if(this.state.filters.trigger !== 'all') {
+              p.append('trigger', this.state.filters.trigger);
+            }
+            
+            p.append('complexity', 'all');
+            
+            p.append('page', this.state.currentPage);
+            p.append('per_page', this.state.perPage);
+            
+            console.log('Buscando workflows com params:', p.toString());
+            const res = await this.api(`/workflows?${p}`);
+            items = res.workflows;
+            total = res.total;
+            pages = res.pages;
+            
+            console.log(`Resultados: ${items.length} workflows de ${total} total`);
+          }
+
+          if(reset) {
+            this.state.workflows = items;
+            this.state.totalCount = total;
+            this.state.totalPages = pages;
+          } else {
+            this.state.workflows.push(...items);
+          }
+
+          this.updateUI();
+
+        } catch(e) {
+          console.error('Erro ao carregar workflows:', e);
+          this.dom.errorMessage.textContent = e.message || 'Erro ao carregar workflows.';
+          this.showState('error');
+        } finally {
+          this.state.isLoading = false;
+        }
+      }
+
+      async loadAllWorkflowsForCategoryFiltering() {
+        const allWorkflows = [];
+        let currentPage = 1;
+        const maxPerPage = 100; // Limite da API
+        
+        while(true) {
+          const p = new URLSearchParams();
+          
+          if(this.state.searchQuery) {
+            p.append('q', this.state.searchQuery);
+          }
+          
+          if(this.state.filters.trigger !== 'all') {
+            p.append('trigger', this.state.filters.trigger);
+          }
+          
+          p.append('complexity', 'all');
+          
+          p.append('page', currentPage);
+          p.append('per_page', maxPerPage);
+          
+          const res = await this.api(`/workflows?${p}`);
+          allWorkflows.push(...res.workflows);
+          
+          console.log(`Carregada página ${currentPage}/${res.pages} (${res.workflows.length} workflows)`);
+          
+          if(currentPage >= res.pages) {
+            break;
+          }
+          
+          currentPage++;
+        }
+        
+        console.log(`Total de ${allWorkflows.length} workflows carregados para filtragem`);
+        return allWorkflows;
+      }
+
+      async loadMore() {
+        // Se está filtrando por categoria, não há mais páginas para carregar
+        if(this.state.filters.category !== 'all') {
+          console.log('Filtro de categoria ativo - não há mais páginas');
+          return;
+        }
+        
+        if(this.state.currentPage >= this.state.totalPages) return;
+        this.state.currentPage++;
+        await this.loadWorkflows(false);
+      }
+
+      resetAndSearch() {
+        this.loadWorkflows(true);
+      }
+
+      getCat(filename) {
+        const cat = this.state.categoryMap.get(filename);
+        if(!cat || cat.trim() === '') {
+          return 'Sem Categoria';
+        }
+        return cat.trim();
+      }
+
+      updateUI() {
+        this.renderGrid();
+        this.updateLoadButton();
+        
+        if(this.state.workflows.length === 0) this.showState('no-results');
+        else this.showState('content');
+      }
+
+      updateLoadButton() {
+        if (this.state.currentPage < this.state.totalPages) {
+          this.dom.loadMoreContainer.classList.remove('hidden');
+        } else {
+          this.dom.loadMoreContainer.classList.add('hidden');
+        }
+      }
+
+      renderGrid() {
+        this.dom.grid.innerHTML = this.state.workflows.map((w, i) => {
+          const cat = this.getCat(w.filename);
+          return `
+            <article class="card" onclick="window.app.openDrawer(${i})">
+              <div class="card-top">
+                <div class="card-meta">
+                  <span class="category-tag">${cat}</span>
+                </div>
+                <h3 class="card-title">${this.esc(w.name)}</h3>
+              </div>
+              <p class="card-desc">${this.esc(w.description || 'Sem descrição disponível.')}</p>
+              <div class="card-bottom">
+                <span class="pill">${w.trigger_type}</span>
+                <span class="node-count">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="10" x2="6" y2="14"></line><line x1="18" y1="10" x2="18" y2="14"></line></svg>
+                  ${w.node_count} nós
+                </span>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      openDrawer(index) {
+        const w = this.state.workflows[index];
+        this.currentWorkflow = w;
+        
+        this.dom.modalTitle.textContent = w.name;
+        this.dom.modalCategory.textContent = this.getCat(w.filename);
+        this.dom.modalDescription.textContent = w.description || 'Sem descrição disponível.';
+        
+        this.dom.modalComplexity.textContent = w.complexity;
+        this.dom.modalNodes.textContent = w.node_count;
+        this.dom.modalTrigger.textContent = w.trigger_type;
+        
+        this.dom.modalIntegrations.innerHTML = w.integrations.length 
+          ? w.integrations.map(i => `<span class="pill">${i}</span>`).join('') 
+          : '<span style="color:var(--text-muted); font-size:0.85rem;">Nenhuma integração</span>';
+          
+        this.dom.downloadBtn.href = `/api/workflows/${w.filename}/download`;
+        this.dom.downloadBtn.download = w.filename;
+        
+        this.dom.jsonSection.classList.add('hidden');
+        this.dom.diagramSection.classList.add('hidden');
+        this.dom.viewJsonBtn.textContent = 'Ver JSON';
+        this.dom.viewDiagramBtn.textContent = 'Ver Diagrama';
+        
+        this.dom.overlay.classList.add('active');
+        this.dom.drawer.classList.add('active');
+      }
+
+      closeDrawer() {
+        this.dom.overlay.classList.remove('active');
+        this.dom.drawer.classList.remove('active');
+      }
+
+      async toggleJson() {
+        if(this.dom.jsonSection.classList.contains('hidden')) {
+           this.dom.jsonSection.classList.remove('hidden');
+           this.dom.viewJsonBtn.textContent = 'Ocultar JSON';
+           this.dom.jsonViewer.textContent = 'Carregando...';
+           try {
+             const data = await this.api(`/workflows/${this.currentWorkflow.filename}`);
+             this.dom.jsonViewer.textContent = JSON.stringify(data.raw_json, null, 2);
+           } catch(e) { this.dom.jsonViewer.textContent = 'Erro ao carregar.'; }
+        } else {
+           this.dom.jsonSection.classList.add('hidden');
+           this.dom.viewJsonBtn.textContent = 'Ver JSON';
+        }
+      }
+
+      async toggleDiagram() {
+        if(this.dom.diagramSection.classList.contains('hidden')) {
+           this.dom.diagramSection.classList.remove('hidden');
+           this.dom.viewDiagramBtn.textContent = 'Ocultar Diagrama';
+           this.dom.diagramViewer.innerHTML = 'Renderizando...';
+           try {
+             const data = await this.api(`/workflows/${this.currentWorkflow.filename}/diagram`);
+             this.dom.diagramViewer.innerHTML = `<pre class="mermaid">${data.diagram}</pre>`;
+             if(typeof mermaid !== 'undefined') mermaid.init(undefined, this.dom.diagramViewer.querySelector('.mermaid'));
+           } catch(e) { this.dom.diagramViewer.textContent = 'Erro ao renderizar.'; }
+        } else {
+           this.dom.diagramSection.classList.add('hidden');
+           this.dom.viewDiagramBtn.textContent = 'Ver Diagrama';
+        }
+      }
+
+      showState(s) {
+        ['loadingState', 'errorState', 'noResultsState', 'workflowGrid'].forEach(id => {
+          document.getElementById(id).classList.add('hidden');
+        });
+        
+        if(s === 'content') this.dom.grid.classList.remove('hidden');
+        else if(s === 'loading') this.dom.loadingState.classList.remove('hidden');
+        else if(s === 'error') this.dom.errorState.classList.remove('hidden');
+        else if(s === 'no-results') this.dom.noResultsState.classList.remove('hidden');
+      }
+
+      esc(t) {
+        const d = document.createElement('div');
+        d.textContent = t;
+        return d.innerHTML;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => window.app = new WorkflowApp());
+  </script>
+</body>
+</html>

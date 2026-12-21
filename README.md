@@ -57,6 +57,7 @@ http://localhost:8000
 - **365 unique integrations** across popular platforms
 - **29,445 total nodes** with professional categorization
 - **Quality assurance** - All workflows analyzed and categorized
+- **[ReMynd](https://remyndai.com)** - Desktop app that gives your computer local photographic memory for you and your AI agents. ReMynd Teams gives teams weekly reports on replaceable busywork and workflows; stored on your computer by default.
 
 ### Advanced Naming System ✨
 Our intelligent naming system converts technical filenames into readable titles:
